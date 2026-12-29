@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "current_feature": "fix-445-stale-artifacts",
+  "features": [
+    {
+      "id": "fix-445-stale-artifacts",
+      "title": "Fix interrupted stage replacement leaving stale downstream artifacts",
+      "status": "done",
+      "acceptance": [
+        "When save_items() replaces an artifact and invalidation fails, no stale downstream artifacts coexist with the new upstream artifact",
+        "Atomic operation: either all artifacts are updated or none are",
+        "The latest_stage() always reflects the most recent successful stage",
+        "Generated summaries are cleared when upstream artifact is replaced and invalidation fails"
+      ],
+      "implementation": [
+        "src/mcp/run_store.py - RunStore class with atomic save_and_invalidate method"
+      ],
+      "tests": [
+        "tests/test_mcp_run_store.py - Tests for atomic stage replacement"
+      ]
+    }
+  ]
+}
